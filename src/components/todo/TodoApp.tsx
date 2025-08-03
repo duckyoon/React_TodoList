@@ -1,12 +1,19 @@
 import { FC, useState } from 'react';
 import './TodoApp.css';
 
+import { BrowserRouter, Routes, Route, useNavigate } from 'react-router-dom';
+
 const TodoApp: FC = () => {
     return (
         <div className="TodoApp">
-            <h1>Todo Management Application</h1>
-            <LoginComponent />
-            {/* <WelcomeComponent /> */}
+            <BrowserRouter>
+                <Routes>
+                    {/* 여기에 라우트 컴포넌트를 추가할 수 있습니다. */}
+                    <Route path='/' element={<LoginComponent />}></Route>
+                    <Route path='/login' element={<LoginComponent />}></Route>
+                    <Route path='/welcome' element={<WelcomeComponent/>}></Route>
+                </Routes>
+            </BrowserRouter>
         </div>
     );
 };
@@ -19,6 +26,7 @@ const LoginComponent: FC = () => {
     const [password, setPassword] = useState('');
     const [showSuccessMessage, setShowSuccessMessage] = useState(false);
     const [showErrorMessage, setShowErrorMessage] = useState(false);
+    const navigate = useNavigate();
 
     function handleUsernameChange(event: React.ChangeEvent<HTMLInputElement>) {
         setUsername(event.target.value);
@@ -34,7 +42,7 @@ const LoginComponent: FC = () => {
         if (username === 'junes' && password === '1234') {
             setShowSuccessMessage(true);
             setShowErrorMessage(false);
-            alert('Login Successful');
+            navigate('/welcome'); // 로그인 성공 시 Welcome 페이지로 이동
         } else {
             alert('Login Failed');
             setShowSuccessMessage(false);
