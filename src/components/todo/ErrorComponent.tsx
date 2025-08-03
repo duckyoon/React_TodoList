@@ -1,4 +1,12 @@
+import { useContext } from "react";
+import { AuthContext } from "./security/AuthContext";
+
 const ErrorComponent: FC = () => {
+
+    const authContext = useContext(AuthContext);
+
+    console.log(authContext?.number);
+
     return (
         <div className="Error">
             <div className='container'>
