@@ -1,7 +1,7 @@
 import { FC, useState } from 'react';
 import './TodoApp.css';
 
-import { BrowserRouter, Routes, Route, useNavigate, useParams } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useNavigate, useParams, Link } from 'react-router-dom';
 
 const TodoApp: FC = () => {
     return (
@@ -86,7 +86,10 @@ const WelcomeComponent: FC = () => {
     return (
         <div className="Welcome">
             <h1>Welcome {username}</h1>
-            <h2>Welcome Component</h2>
+            <div>
+                {/* Link를 사용해 특정 컴포넌트만 새로고침. */}
+                Manage Your todos. <Link to="/todos">Click here </Link> to see your todos.
+            </div>
         </div>
     )
 }
@@ -102,10 +105,13 @@ const ErrorComponent: FC = () => {
 
 const ListTodoComponent: FC = () => {
 
+    const today = new Date();
+    const targetDate = new Date(today.getFullYear() + 12, today.getMonth(), today.getDate());
+
     const todos = [
-        {id:1, description: 'Learn React', done: false, },
-        {id:2, description: 'Learn Java', done: false, },
-        {id:3, description: 'Learn Spring', done: false, },
+        {id:1, description: 'Learn React', done: false, targetDate: targetDate },
+        {id:2, description: 'Learn Java', done: false, targetDate: targetDate},
+        {id:3, description: 'Learn Spring', done: false, targetDate: targetDate},
     ]
 
     return (
@@ -118,6 +124,7 @@ const ListTodoComponent: FC = () => {
                             <td>Id</td>
                             <td>Description</td>
                             <td>Done</td>
+                            <td>Target Date</td>
                         </tr>
                     </thead>
                     <tbody>
@@ -127,6 +134,7 @@ const ListTodoComponent: FC = () => {
                                     <td>{todo.id}</td>
                                     <td>{todo.description}</td>
                                     <td>{todo.done ? 'Yes' : 'No'}</td>
+                                    <td>{todo.targetDate.toDateString()}</td>
                                 </tr>
                             )) 
                         }
