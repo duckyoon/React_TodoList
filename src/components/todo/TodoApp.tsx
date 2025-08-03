@@ -1,4 +1,5 @@
-import { FC } from 'react';
+import { FC, useState } from 'react';
+import './TodoApp.css';
 
 const TodoApp: FC = () => {
     return (
@@ -13,17 +14,29 @@ const TodoApp: FC = () => {
 export default TodoApp;
 
 const LoginComponent: FC = () => {
+
+    const [username, setUsername] = useState('junes');
+    const [password, setPassword] = useState('');
+
+    function handleUsernameChange(event: React.ChangeEvent<HTMLInputElement>) {
+        setUsername(event.target.value);
+    }
+
+    function handlePasswordChange(event: React.ChangeEvent<HTMLInputElement>) {
+        setPassword(event.target.value);
+    }
+
     return (
         <div className="Login">
-            <h2>Login Component</h2>
+            {/* <h2>Login Component</h2> */}
             <div className='LoginForm'>
                 <div>
                     <label htmlFor="">User Name</label>
-                    <input type="text" name="username" id="username" />
+                    <input type="text" name="username" id="username" value={username} onChange={handleUsernameChange} />
                 </div>
                 <div>
                     <label htmlFor="">Password</label>
-                    <input type="Password" name="Password" id="username" />
+                    <input type="Password" name="Password" id="username" value={password} onChange={handlePasswordChange} />
                 </div>
                 <div>
                     <button type="button" name='login'>login</button>
