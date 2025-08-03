@@ -3,10 +3,6 @@ import { AuthContext, useAuth } from "./security/AuthContext";
 
 const ErrorComponent: FC = () => {
 
-    const authContext = useAuth();
-
-    console.log(authContext?.number);
-
     return (
         <div className="Error">
             <div className='container'>

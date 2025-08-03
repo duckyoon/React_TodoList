@@ -1,5 +1,6 @@
 import { FC, useState } from 'react';
 import { useNavigate,} from 'react-router-dom';
+import { useAuth } from './security/AuthContext';
 
 const LoginComponent: FC = () => {
 
@@ -8,6 +9,8 @@ const LoginComponent: FC = () => {
     const [showSuccessMessage, setShowSuccessMessage] = useState(false);
     const [showErrorMessage, setShowErrorMessage] = useState(false);
     const navigate = useNavigate();
+
+    const authContext = useAuth();
 
     function handleUsernameChange(event: React.ChangeEvent<HTMLInputElement>) {
         setUsername(event.target.value);
@@ -18,13 +21,13 @@ const LoginComponent: FC = () => {
     }
 
     function handleSubmit() {
-        console.log('Username:', username);
-        console.log('Password:', password);
         if (username === 'junes' && password === '1234') {
+            authContext.setIsAuthenticated(true); // 인증 상태 업데이트
             setShowSuccessMessage(true);
             setShowErrorMessage(false);
             navigate(`/welcome/${username}`); // 로그인 성공 시 Welcome 페이지로 이동
         } else {
+            authContext.setIsAuthenticated(false); // 인증 실패 시 상태 업데이트
             alert('Login Failed');
             setShowSuccessMessage(false);
             setShowErrorMessage(true);
