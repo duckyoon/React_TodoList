@@ -17,6 +17,8 @@ const LoginComponent: FC = () => {
 
     const [username, setUsername] = useState('junes');
     const [password, setPassword] = useState('');
+    const [showSuccessMessage, setShowSuccessMessage] = useState(false);
+    const [showErrorMessage, setShowErrorMessage] = useState(false);
 
     function handleUsernameChange(event: React.ChangeEvent<HTMLInputElement>) {
         setUsername(event.target.value);
@@ -26,9 +28,39 @@ const LoginComponent: FC = () => {
         setPassword(event.target.value);
     }
 
+    function handleSubmit() {
+        console.log('Username:', username);
+        console.log('Password:', password);
+        if (username === 'junes' && password === '1234') {
+            setShowSuccessMessage(true);
+            setShowErrorMessage(false);
+            alert('Login Successful');
+        } else {
+            alert('Login Failed');
+            setShowSuccessMessage(false);
+            setShowErrorMessage(true);
+        }
+    }
+
+    
+    function SuccessMessageComponent() {
+        if (showSuccessMessage) {
+            return <div className='successMessage'>Authenticated Successfully</div>;
+        }  
+        return null;
+    }
+
+    function ErrorMessageComponent() {
+        if (showErrorMessage) {
+            return <div className='errorMessage'>Authenticated Failed. Please check your credentials.</div>;
+        }  
+        return null;
+    }
+
     return (
         <div className="Login">
-            {/* <h2>Login Component</h2> */}
+            <SuccessMessageComponent />     
+            <ErrorMessageComponent />
             <div className='LoginForm'>
                 <div>
                     <label htmlFor="">User Name</label>
@@ -39,12 +71,13 @@ const LoginComponent: FC = () => {
                     <input type="Password" name="Password" id="username" value={password} onChange={handlePasswordChange} />
                 </div>
                 <div>
-                    <button type="button" name='login'>login</button>
+                    <button type="button" name='login' onClick={handleSubmit}>login</button>
                 </div>
             </div>
         </div>
     )
 }
+
 
 const WelcomeComponent: FC = () => {
     return (
