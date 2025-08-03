@@ -1,7 +1,7 @@
 import { FC, useState } from 'react';
 import './TodoApp.css';
 
-import { BrowserRouter, Routes, Route, useNavigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useNavigate, useParams } from 'react-router-dom';
 
 const TodoApp: FC = () => {
     return (
@@ -11,7 +11,7 @@ const TodoApp: FC = () => {
                     {/* 여기에 라우트 컴포넌트를 추가할 수 있습니다. */}
                     <Route path='/' element={<LoginComponent />}></Route>
                     <Route path='/login' element={<LoginComponent />}></Route>
-                    <Route path='/welcome' element={<WelcomeComponent/>}></Route>
+                    <Route path='/welcome/:username' element={<WelcomeComponent/>}></Route>
                     {/* Route 중 해당하는 경로가 없으면 error로 이동 */}
                     <Route path='*' element={<ErrorComponent/>}></Route>
                 </Routes>
@@ -44,7 +44,7 @@ const LoginComponent: FC = () => {
         if (username === 'junes' && password === '1234') {
             setShowSuccessMessage(true);
             setShowErrorMessage(false);
-            navigate('/welcome'); // 로그인 성공 시 Welcome 페이지로 이동
+            navigate(`/welcome/${username}`); // 로그인 성공 시 Welcome 페이지로 이동
         } else {
             alert('Login Failed');
             setShowSuccessMessage(false);
@@ -77,9 +77,14 @@ const LoginComponent: FC = () => {
 
 
 const WelcomeComponent: FC = () => {
+
+    const {username} = useParams<{ username: string }>();
+
+    console.log(username);
+
     return (
         <div className="Welcome">
-            <h1>Welcome Junes</h1>
+            <h1>Welcome {username}</h1>
             <h2>Welcome Component</h2>
         </div>
     )
