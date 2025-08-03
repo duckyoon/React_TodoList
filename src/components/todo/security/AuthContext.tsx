@@ -1,13 +1,17 @@
-import React, { createContext, useState } from 'react';
+import React, { createContext, useContext, useState } from 'react';
 
 // 1. Context 데이터 타입 정의
 type AuthContextType = {
     number: number;
-    setNumber?: React.Dispatch<React.SetStateAction<number>>; // setNumber는 선택적 함수로 정의
+    setNumber: React.Dispatch<React.SetStateAction<number>>; // setNumber는 선택적 함수로 정의
 }
 
 // 2. Context 생성 (초기값은 null로 싯작, 단 타입 단언 필요)
 export const AuthContext = createContext<AuthContextType | undefined>(undefined);
+
+
+// 어떤 클래스에서 authContext를 사용하고 싶다면, useAuth 훅을 사용하여 접근할 수 있습니다.
+export const useAuth = () => useContext(AuthContext);
 
 
 // 3. Props 타입 정의
@@ -19,10 +23,15 @@ type AuthProviderProps = {
 export default function AuthProvider({children }: AuthProviderProps) {
     // AuthProvider 하위의 모든 컴포넌트카 children이 된다.
 
-    const [number, setNumber] = useState(5)
+    const [number, setNumber] = useState(0)
+
+    setInterval(() => {
+        setNumber(prevNumber => prevNumber + 1), 10000;
+    })
 
     return (
         <AuthContext.Provider value={{ number, setNumber }}>
+            {/* 하위 컴포넌트에 value 공유 */}
             {children}
         </AuthContext.Provider>
     );
