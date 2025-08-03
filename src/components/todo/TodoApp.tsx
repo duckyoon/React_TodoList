@@ -9,11 +9,12 @@ const TodoApp: FC = () => {
             <BrowserRouter>
                 <Routes>
                     {/* 여기에 라우트 컴포넌트를 추가할 수 있습니다. */}
-                    <Route path='/' element={<LoginComponent />}></Route>
-                    <Route path='/login' element={<LoginComponent />}></Route>
-                    <Route path='/welcome/:username' element={<WelcomeComponent/>}></Route>
+                    <Route path='/' element={<LoginComponent />} />
+                    <Route path='/login' element={<LoginComponent />} />
+                    <Route path='/welcome/:username' element={<WelcomeComponent/>} />
+                    <Route path='/todos' element={<ListTodoComponent/>} />
                     {/* Route 중 해당하는 경로가 없으면 error로 이동 */}
-                    <Route path='*' element={<ErrorComponent/>}></Route>
+                    <Route path='*' element={<ErrorComponent/>} />
                 </Routes>
             </BrowserRouter>
         </div>
@@ -95,6 +96,43 @@ const ErrorComponent: FC = () => {
         <div className="Error">
             <h2>We are working really hard!</h2>
             <div>Apologies for the 404 Erorrs.</div>
+        </div>
+    )
+}
+
+const ListTodoComponent: FC = () => {
+
+    const todos = [
+        {id:1, description: 'Learn React', done: false, },
+        {id:2, description: 'Learn Java', done: false, },
+        {id:3, description: 'Learn Spring', done: false, },
+    ]
+
+    return (
+        <div className="ListTodoComponent">
+            <h2>Things you want to do!</h2>
+            <div>
+                <table>
+                    <thead>
+                        <tr>
+                            <td>Id</td>
+                            <td>Description</td>
+                            <td>Done</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {
+                            todos.map((todo) => (
+                                <tr key={todo.id}>
+                                    <td>{todo.id}</td>
+                                    <td>{todo.description}</td>
+                                    <td>{todo.done ? 'Yes' : 'No'}</td>
+                                </tr>
+                            )) 
+                        }
+                    </tbody>
+                </table>
+            </div>
         </div>
     )
 }
