@@ -21,14 +21,9 @@ const LoginComponent: FC = () => {
     }
 
     function handleSubmit() {
-        if (username === 'junes' && password === '1234') {
-            authContext.setIsAuthenticated(true); // 인증 상태 업데이트
-            setShowSuccessMessage(true);
-            setShowErrorMessage(false);
+        if (authContext.login(username, password)) {
             navigate(`/welcome/${username}`); // 로그인 성공 시 Welcome 페이지로 이동
         } else {
-            authContext.setIsAuthenticated(false); // 인증 실패 시 상태 업데이트
-            alert('Login Failed');
             setShowSuccessMessage(false);
             setShowErrorMessage(true);
         }
@@ -39,7 +34,6 @@ const LoginComponent: FC = () => {
             <div className='container'>
                 <h1>Go Login!</h1>
                 {/* 각 메시지가 true 일 때만 UI에 표시 */}
-                {showSuccessMessage && <div className='successMessage'>Authenticated Successfully</div>}
                 {showErrorMessage && <div className='errorMessage'>Authenticated Failed. Please check your credentials.</div>}
                 <div className='LoginForm'>
                     <div>

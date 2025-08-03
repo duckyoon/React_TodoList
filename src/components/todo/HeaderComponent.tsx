@@ -7,7 +7,7 @@ const HeaderComponent: FC = () => {
     const authContext = useAuth();
     const isAuthenticated = authContext.isAuthenticated;
 
-    console.log(authContext);
+    // console.log(authContext);
 
     function handleLogout() {
         authContext.setIsAuthenticated(false);
