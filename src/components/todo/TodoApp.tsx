@@ -120,10 +120,10 @@ const ListTodoComponent: FC = () => {
     ]
 
     return (
-        <div className="ListTodoComponent">
+        <div className="container">
             <h2>Things you want to do!</h2>
             <div>
-                <table>
+                <table className="table">
                     <thead>
                         <tr>
                             <td>Id</td>
