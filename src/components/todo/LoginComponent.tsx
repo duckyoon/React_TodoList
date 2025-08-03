@@ -6,7 +6,6 @@ const LoginComponent: FC = () => {
 
     const [username, setUsername] = useState('junes');
     const [password, setPassword] = useState('');
-    const [showSuccessMessage, setShowSuccessMessage] = useState(false);
     const [showErrorMessage, setShowErrorMessage] = useState(false);
     const navigate = useNavigate();
 
@@ -24,7 +23,6 @@ const LoginComponent: FC = () => {
         if (authContext.login(username, password)) {
             navigate(`/welcome/${username}`); // 로그인 성공 시 Welcome 페이지로 이동
         } else {
-            setShowSuccessMessage(false);
             setShowErrorMessage(true);
         }
     }

@@ -8,10 +8,12 @@ type AuthContextType = {
     setIsAuthenticated: React.Dispatch<React.SetStateAction<boolean>>; // 선택적 함수로 정의
 
     login: (username: string, password: string) => boolean; // 로그인 함수 정의
+    logout: () => void; // 로그아웃 함수 정의
 }
 
 // 2. Context 생성 (초기값은 null로 싯작, 단 타입 단언 필요)
-export const AuthContext = createContext<AuthContextType | undefined>(undefined);
+// Partial을 사용하여 AuthContextType의 모든 속성을 선택적으로 만듭니다.
+export const AuthContext = createContext<Partial<AuthContextType | undefined>>(undefined);
 
 
 // 어떤 클래스에서 authContext를 사용하고 싶다면, useAuth 훅을 사용하여 접근할 수 있습니다.
@@ -36,12 +38,6 @@ export default function AuthProvider({children }: AuthProviderProps) {
 
     const [isAuthenticated, setIsAuthenticated] = useState(false);
 
-    // setInterval(() => {
-    //     setNumber(prevNumber => prevNumber + 1), 10000;
-    // })
-
-    // const valueToBoShared = { number,setNumber,  isAuthenticated, setIsAuthenticated }
-
     const login = (username: string, password: string): boolean => {
         if (username === 'junes' && password === '1234') {
             setIsAuthenticated(true); // 인증 상태 업데이트
@@ -52,10 +48,12 @@ export default function AuthProvider({children }: AuthProviderProps) {
         }
     }
 
-
+    const logout = () => {
+        setIsAuthenticated(false); // 로그아웃 시 인증 상태 업데이트
+    }
 
     return (
-        <AuthContext.Provider value={ { number,setNumber,  isAuthenticated, setIsAuthenticated, login } }>
+        <AuthContext.Provider value={ { isAuthenticated, login, logout } }>
             {/* 하위 컴포넌트에 value 공유 */}
             {children}
         </AuthContext.Provider>

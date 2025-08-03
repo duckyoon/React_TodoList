@@ -1,5 +1,3 @@
-import { useContext } from "react";
-import { AuthContext, useAuth } from "./security/AuthContext";
 
 const ErrorComponent: FC = () => {
 

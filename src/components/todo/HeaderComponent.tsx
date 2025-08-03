@@ -1,16 +1,13 @@
 import { Link } from 'react-router-dom';
-import { AuthContext, useAuth } from './security/AuthContext';
-import { useContext } from 'react';
+import { useAuth } from './security/AuthContext';
 
 const HeaderComponent: FC = () => {
 
     const authContext = useAuth();
     const isAuthenticated = authContext.isAuthenticated;
 
-    // console.log(authContext);
-
     function handleLogout() {
-        authContext.setIsAuthenticated(false);
+        authContext.logout();
     }
 
     return (
