@@ -12,6 +12,8 @@ const TodoApp: FC = () => {
                     <Route path='/' element={<LoginComponent />}></Route>
                     <Route path='/login' element={<LoginComponent />}></Route>
                     <Route path='/welcome' element={<WelcomeComponent/>}></Route>
+                    {/* Route 중 해당하는 경로가 없으면 error로 이동 */}
+                    <Route path='*' element={<ErrorComponent/>}></Route>
                 </Routes>
             </BrowserRouter>
         </div>
@@ -52,7 +54,7 @@ const LoginComponent: FC = () => {
     
     return (
         <div className="Login">
-
+            <h1>Go Login!</h1>
             {/* 각 메시지가 true 일 때만 UI에 표시 */}
             {showSuccessMessage && <div className='successMessage'>Authenticated Successfully</div>}
             {showErrorMessage && <div className='errorMessage'>Authenticated Failed. Please check your credentials.</div>}
@@ -77,7 +79,17 @@ const LoginComponent: FC = () => {
 const WelcomeComponent: FC = () => {
     return (
         <div className="Welcome">
+            <h1>Welcome Junes</h1>
             <h2>Welcome Component</h2>
+        </div>
+    )
+}
+
+const ErrorComponent: FC = () => {
+    return (
+        <div className="Error">
+            <h2>We are working really hard!</h2>
+            <div>Apologies for the 404 Erorrs.</div>
         </div>
     )
 }
