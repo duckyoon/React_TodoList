@@ -6,6 +6,8 @@ import { BrowserRouter, Routes, Route, useNavigate, useParams, Link } from 'reac
 const TodoApp: FC = () => {
     return (
         <div className="TodoApp">
+            <HeaderComponent />
+
             <BrowserRouter>
                 <Routes>
                     {/* 여기에 라우트 컴포넌트를 추가할 수 있습니다. */}
@@ -13,10 +15,13 @@ const TodoApp: FC = () => {
                     <Route path='/login' element={<LoginComponent />} />
                     <Route path='/welcome/:username' element={<WelcomeComponent/>} />
                     <Route path='/todos' element={<ListTodoComponent/>} />
+                    <Route path='/logout' element={<LogoutComponent/>} />
                     {/* Route 중 해당하는 경로가 없으면 error로 이동 */}
                     <Route path='*' element={<ErrorComponent/>} />
                 </Routes>
             </BrowserRouter>
+
+            <FooterComponent />
         </div>
     );
 };
@@ -140,6 +145,34 @@ const ListTodoComponent: FC = () => {
                         }
                     </tbody>
                 </table>
+            </div>
+        </div>
+    )
+}
+
+const HeaderComponent: FC = () => {
+    return (
+        <div className="header">
+            <h2>Header</h2>
+        </div>
+    )
+}
+
+
+const FooterComponent: FC = () => {
+    return (
+        <div className="footer">
+            <h2>Footer</h2>
+        </div>
+    )
+}
+
+const LogoutComponent: FC = () => {
+    return (
+        <div className="LogoutComponent">
+            <h2>Your are logged out!</h2>
+            <div>
+                Thank you for using our App. Please come back again. <Link to="/login">Click here </Link> to login again.
             </div>
         </div>
     )
